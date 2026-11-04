@@ -1,0 +1,122 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-container {
+  width: 600px;
+  min-height: 700px;
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Branding */
+.login-brand {
+  height: 250px;
+  background-color: #e7ae41;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-brand img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.login-brand h1 {
+  margin: 20px 0 0;
+  color: #293a82;
+  font-size: 35px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Login form */
+.login-form {
+  min-height: 400px;
+  padding: 40px;
+  background-color: white;
+}
+
+.login-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Email and password fields */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 22px;
+  outline: none;
+}
+
+/* Forgot password */
+.forgot-password {
+  text-align: right;
+  margin-top: -8px;
+}
+
+.forgot-password a {
+  color: #293a82;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+/* Sign in button */
+.sign-in-button {
+  width: 100%;
+  padding: 22px;
+  background-color: #293a82;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Microsoft button */
+.microsoft-button {
+  width: 100%;
+  padding: 22px;
+  background-color: white;
+  color: #333333;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.microsoft-button img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}

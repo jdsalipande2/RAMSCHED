@@ -1,0 +1,12 @@
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #e9ecef;
+  font-family: Arial, sans-serif;
+}
