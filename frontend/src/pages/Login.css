@@ -6,8 +6,8 @@
 }
 
 .login-container {
-  width: 600px;
-  min-height: 700px;
+  width: 450px;
+  min-height: 30px;
   background-color: white;
   border-radius: 12px;
   overflow: hidden;
@@ -15,7 +15,7 @@
 
 /* Branding */
 .login-brand {
-  height: 250px;
+  height: 150px;
   background-color: #e7ae41;
   display: flex;
   flex-direction: column;
@@ -24,30 +24,30 @@
 }
 
 .login-brand img {
-  width: 150px;
-  height: 150px;
+  width: 85px;
+  height: 85px;
   object-fit: contain;
 }
 
 .login-brand h1 {
-  margin: 20px 0 0;
+  margin: 10px 0 0;
   color: #293a82;
-  font-size: 35px;
+  font-size: 22px;
   font-weight: 700;
   text-align: center;
 }
 
 /* Login form */
 .login-form {
-  min-height: 400px;
-  padding: 40px;
+  min-height: 100px;
+  padding: 30px;
   background-color: white;
 }
 
 .login-form form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 15px;
 }
 
 /* Email and password fields */
@@ -58,17 +58,17 @@
 }
 
 .form-group label {
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 600;
   color: #333333;
 }
 
 .form-group input {
   width: 100%;
-  padding: 15px;
+  padding: 12px;
   border: 1px solid #cccccc;
   border-radius: 6px;
-  font-size: 22px;
+  font-size: 16px;
   outline: none;
 }
 
@@ -112,19 +112,19 @@
 
 .forgot-password a {
   color: #293a82;
-  font-size: 20px;
+  font-size: 14px;
   text-decoration: none;
 }
 
 /* Sign in button */
 .sign-in-button {
   width: 100%;
-  padding: 22px;
+  padding: 12px;
   background-color: #293a82;
   color: white;
   border: none;
   border-radius: 6px;
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -132,12 +132,12 @@
 /* Microsoft button */
 .microsoft-button {
   width: 100%;
-  padding: 22px;
+  padding: 12px;
   background-color: white;
   color: #333333;
   border: 1px solid #cccccc;
   border-radius: 6px;
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
 
@@ -148,7 +148,7 @@
 }
 
 .microsoft-button img {
-  width: 20px;
-  height: 20px;
+  width: 15px;
+  height: 15px;
   object-fit: contain;
 }

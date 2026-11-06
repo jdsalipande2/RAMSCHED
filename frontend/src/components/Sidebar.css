@@ -1,0 +1,86 @@
+/* Main sidebar container */
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #343a40;
+  border-right: 1px solid #343a40;
+  transition: width 0.3s ease;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Logo section */
+.sidebar-brand {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-bottom: 0.5px solid #ffffff;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.sidebar-logo img {
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Navigation section */
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+  gap: 6px;
+}
+
+/* Individual menu item */
+.sidebar-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  color: #bebebe;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+/* Hover state */
+.sidebar-menu-item:hover {
+  background-color: #e7ae41;
+  color: #ffffff;
+}
+
+/* Active page */
+.sidebar-menu-item.active {
+  background-color: #e7ae41;
+  color: #ffffff;
+}
+
+/* Collapsed sidebar */
+.sidebar.collapsed {
+  width: 75px;
+}
+
+/* Center icons when collapsed */
+.sidebar.collapsed .sidebar-menu-item {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+/* Hide the logo text when collapsed */
+.sidebar.collapsed .sidebar-brand {
+  padding: 12px;
+}

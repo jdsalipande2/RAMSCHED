@@ -1,0 +1,40 @@
+.dashboard-header {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background-color: #ffffff;
+
+  /* Yellow bottom border */
+  border-bottom: 6px solid #e7ae41;
+
+  flex-shrink: 0;
+}
+
+/* Hamburger button */
+.sidebar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #333333;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+  background-color: #f0f0f0;
+}
+
+/* Account designation */
+.header-account {
+  font-size: 20px;
+  font-weight: 300;
+  color: #a7a7a7;
+}

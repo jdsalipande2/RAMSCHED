@@ -1,0 +1,15 @@
+.dashboard-footer {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 0 24px;
+  background-color: #293a82;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.dashboard-footer p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
