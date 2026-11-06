@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 import './Login.css'
+import { useAuth } from '../context/AuthContext'
 
 function Login() {
+  const { login } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -33,6 +35,13 @@ function Login() {
         setError(result.message || 'Login failed. Please try again.')
         return
       }
+
+      // Store the JWT tokens
+      sessionStorage.setItem('accessToken', result.data.tokens.access)
+      sessionStorage.setItem('refreshToken', result.data.tokens.refresh)
+
+      // Update the shared authentication state
+      login(result.data.user)
 
       console.log('Login successful:', result.data.user)
 
