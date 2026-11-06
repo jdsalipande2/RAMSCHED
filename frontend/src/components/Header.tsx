@@ -11,9 +11,11 @@ function Header({ onToggleSidebar }: HeaderProps) {
 
   // Determine the account designation
   const accountLabel = user?.role === 'REGISTRAR'
-    ? 'Registrar'
-    : user?.role === 'SHARED_FACULTY'
-      ? 'Shared Faculty'
+  ? 'Registrar'
+  : user?.role === 'SHARED_FACULTY'
+    ? 'Shared Faculty'
+    : user?.school
+      ? `${user.school.name} (${user.school.abbreviation})`
       : 'Executive Director'
 
   return (

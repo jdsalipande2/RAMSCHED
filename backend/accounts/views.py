@@ -66,7 +66,10 @@ class LoginView(APIView):
                         "username": authenticated_user.username,
                         "email": authenticated_user.email,
                         "role": authenticated_user.profile.role,
-
+                        "school": {
+                            "name": authenticated_user.profile.school.name,
+                            "abbreviation": authenticated_user.profile.school.abbreviation,
+                        } if authenticated_user.profile.school else None,
                     },
                     "tokens": {
                         "refresh": str(refresh),

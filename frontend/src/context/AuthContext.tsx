@@ -9,6 +9,10 @@ interface User {
   username: string
   email: string
   role: UserRole
+  school: {
+    name: string
+    abbreviation: string
+  } | null
 }
 
 interface AuthContextType {

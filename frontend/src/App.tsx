@@ -1,10 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+
 import Login from './pages/Login'
 import ProtectedRoute from './components/ProtectedRoute'
+import RoleProtectedRoute from './components/RoleProtectedRoute'
 import DashboardLayout from './layouts/DashboardLayout'
 
-function Dashboard() {
-  return <h1>Welcome to RAMSCHED!</h1>
+function DashboardPlaceholder({ title }: { title: string }) {
+  return <h1>{title}</h1>
 }
 
 function App() {
@@ -14,15 +16,76 @@ function App() {
         {/* Public route */}
         <Route path="/login" element={<Login />} />
 
-        {/* Protected routes */}
+        {/* Require authentication */}
         <Route element={<ProtectedRoute />}>
           <Route element={<DashboardLayout />}>
-            <Route path="/dashboard" element={<Dashboard />} />
+
+            {/* Registrar routes */}
+            <Route element={
+              <RoleProtectedRoute allowedRoles={['REGISTRAR']} />
+            }>
+              <Route
+                path="/registrar/academic-structure"
+                element={<DashboardPlaceholder title="Academic Structure" />}
+              />
+              <Route
+                path="/registrar/program-curriculum"
+                element={<DashboardPlaceholder title="Program Curriculum" />}
+              />
+              <Route
+                path="/registrar/room-allocation"
+                element={<DashboardPlaceholder title="Room Allocation" />}
+              />
+              <Route
+                path="/registrar/schedules"
+                element={<DashboardPlaceholder title="Schedules" />}
+              />
+            </Route>
+
+            {/* Executive Director routes */}
+            <Route element={
+              <RoleProtectedRoute allowedRoles={['EXECUTIVE_DIRECTOR']} />
+            }>
+              <Route
+                path="/executive-director/schedules"
+                element={<DashboardPlaceholder title="Schedules" />}
+              />
+              <Route
+                path="/executive-director/program-curriculum"
+                element={<DashboardPlaceholder title="Program Curriculum" />}
+              />
+              <Route
+                path="/executive-director/rooms"
+                element={<DashboardPlaceholder title="Rooms" />}
+              />
+              <Route
+                path="/executive-director/faculty"
+                element={<DashboardPlaceholder title="Faculty" />}
+              />
+            </Route>
+
+            {/* Shared Faculty routes */}
+            <Route element={
+              <RoleProtectedRoute allowedRoles={['SHARED_FACULTY']} />
+            }>
+              <Route
+                path="/shared-faculty/schedules"
+                element={<DashboardPlaceholder title="Schedules" />}
+              />
+              <Route
+                path="/shared-faculty/faculty"
+                element={<DashboardPlaceholder title="Faculty" />}
+              />
+            </Route>
+
           </Route>
         </Route>
 
         {/* Default route */}
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/" element={<Navigate to="/login" replace />} />
+
+        {/* Fallback for unknown routes */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   )

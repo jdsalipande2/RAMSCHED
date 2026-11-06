@@ -15,6 +15,14 @@ class UserProfile(models.Model):
         related_name='profile'
     )
 
+    school = models.ForeignKey(
+        'scheduling.School',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='user_profiles'
+    )
+
     role = models.CharField(
         max_length=50,
         choices=Role.choices
