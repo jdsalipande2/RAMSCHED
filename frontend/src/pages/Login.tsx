@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Eye, EyeOff } from 'lucide-react'
 import './Login.css'
 import { useAuth } from '../context/AuthContext'
 
 function Login() {
   const { login } = useAuth()
+  const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -44,6 +46,17 @@ function Login() {
       login(result.data.user)
 
       console.log('Login successful:', result.data.user)
+
+      // Navigate based on the user's role
+      const user = result.data.user
+
+      if (user.role === 'REGISTRAR') {
+        navigate('/registrar/academic-structure', { replace: true })
+      } else if (user.role === 'EXECUTIVE_DIRECTOR') {
+        navigate('/executive-director/schedules', { replace: true })
+      } else if (user.role === 'SHARED_FACULTY') {
+        navigate('/shared-faculty/schedules', { replace: true })
+      }
 
     } catch (error) {
       setError('Unable to connect to the server. Please try again.')
