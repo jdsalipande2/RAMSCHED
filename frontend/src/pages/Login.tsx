@@ -88,6 +88,7 @@ function Login() {
                 placeholder="Enter your email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
+                required
               />
             </div>
               
@@ -102,6 +103,7 @@ function Login() {
                   placeholder="Enter your password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
+                  required
                 />
 
                 <button
@@ -120,13 +122,28 @@ function Login() {
               <a href="#">Forgot password?</a>
             </div>
 
+            {/* Error message */}
+            {error && (
+              <div className="login-error" role="alert">
+                {error}
+              </div>
+            )}
+
             {/* Sign in button */}
-            <button type="submit" className="sign-in-button">
-              Sign in
+            <button
+              type="submit"
+              className="sign-in-button"
+              disabled={isLoading}
+            >
+              {isLoading ? 'Signing in...' : 'Sign in'}
             </button>
 
             {/* Microsoft sign in */}
-            <button type="button" className="microsoft-button">
+            <button
+              type="button"
+              className="microsoft-button"
+              disabled={isLoading}
+            >
               <img src="/microsoft-logo.svg" alt="Microsoft" />
               <span>Sign in with Microsoft</span>
             </button>

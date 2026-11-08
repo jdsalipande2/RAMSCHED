@@ -129,6 +129,22 @@
   cursor: pointer;
 }
 
+.sign-in-button:disabled,
+.microsoft-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-error {
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid #f5c2c7;
+  border-radius: 6px;
+  background-color: #f8d7da;
+  color: #842029;
+  font-size: 14px;
+}
+
 /* Microsoft button */
 .microsoft-button {
   width: 100%;
