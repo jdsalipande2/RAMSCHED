@@ -3,6 +3,10 @@ import Login from './pages/Login'
 import ProtectedRoute from './components/ProtectedRoute'
 import RoleProtectedRoute from './components/RoleProtectedRoute'
 import DashboardLayout from './layouts/DashboardLayout'
+import AcademicStructure from './pages/registrar/AcademicStructure'
+import ProgramCurriculum from './pages/registrar/ProgramCurriculum'
+import RoomAllocation from './pages/registrar/RoomAllocation'
+import Schedules from './pages/registrar/Schedules'
 
 function DashboardPlaceholder({ title }: { title: string }) {
   return <h1>{title}</h1>
@@ -25,19 +29,19 @@ function App() {
             }>
               <Route
                 path="/registrar/academic-structure"
-                element={<DashboardPlaceholder title="Academic Structure" />}
+                element={<AcademicStructure />}
               />
               <Route
                 path="/registrar/program-curriculum"
-                element={<DashboardPlaceholder title="Program Curriculum" />}
+                element={<ProgramCurriculum />}
               />
               <Route
                 path="/registrar/room-allocation"
-                element={<DashboardPlaceholder title="Room Allocation" />}
+                element={<RoomAllocation />}
               />
               <Route
                 path="/registrar/schedules"
-                element={<DashboardPlaceholder title="Schedules" />}
+                element={<Schedules />}
               />
             </Route>
 
