@@ -1,0 +1,97 @@
+.academic-structure-container {
+  width: 100%;
+  max-width: 1700px;
+  padding: 28px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex: 1;
+  min-width: 0;
+  max-width: 800px;
+}
+
+.filter-group label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.filter-group select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #374151;
+  font-size: 14px;
+  outline: none;
+}
+
+.filter-group select:focus {
+  border-color: #244b78;
+  box-shadow: 0 0 0 2px rgba(36, 75, 120, 0.12);
+}
+
+.filter-row {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.filter-actions button {
+  min-width: 90px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-button {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.reset-button:hover {
+  background-color: #f3f4f6;
+}
+
+.view-button {
+  background-color: #0080e9;
+  border: 1px solid #0080e9;
+  color: #ffffff;
+}
+
+.view-button:hover {
+  background-color: #0074d3;
+}
+
+@media (max-width: 600px) {
+  .academic-structure-container {
+    padding: 20px;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
