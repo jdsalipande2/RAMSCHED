@@ -1,6 +1,13 @@
 from django.http import JsonResponse
-from .models import AcademicTerm, School, Program, Block
-
+from .models import AcademicTerm, School, Program, Block, Student
+from rest_framework.decorators import (
+    api_view,
+    authentication_classes,
+    permission_classes,
+)
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework_simplejwt.authentication import JWTAuthentication
 
 def academic_year_terms(request):
 
@@ -110,3 +117,47 @@ def block_list(request):
     ]
 
     return JsonResponse(data, safe=False)
+
+@api_view(['GET'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def student_list(request):
+
+    block_id = request.GET.get('block_id')
+
+    if not block_id:
+        return Response(
+            {'message': 'Block ID is required.'},
+            status=400
+        )
+
+    students = Student.objects.filter(
+        block_id=block_id
+    ).select_related(
+        'block'
+    ).order_by(
+        'last_name',
+        'first_name'
+    )
+
+    # Restrict Executive Directors to their assigned school.
+    if request.user.profile.role == 'EXECUTIVE_DIRECTOR':
+        students = students.filter(
+            block__program__school=request.user.profile.school
+        )
+
+    data = [
+        {
+            'id': student.id,
+            'student_id': student.student_id,
+            'first_name': student.first_name,
+            'middle_name': student.middle_name,
+            'last_name': student.last_name,
+            'email': student.email,
+            'status': student.status,
+            'block_name': student.block.block_name,
+        }
+        for student in students
+    ]
+
+    return Response(data)

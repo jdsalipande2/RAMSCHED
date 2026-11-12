@@ -25,4 +25,10 @@ urlpatterns = [
         views.block_list,
         name='block-list'
     ),
+
+    path(
+        'students/', 
+        views.student_list, 
+        name='student-list'
+    ),
 ]

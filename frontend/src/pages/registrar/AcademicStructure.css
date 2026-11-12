@@ -95,3 +95,134 @@
     gap: 0;
   }
 }
+
+/* Class List Container */
+.class-list-container {
+  width: 100%;
+  margin-top: 24px;
+  padding: 28px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.class-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.class-list-title h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.class-list-title p {
+  margin: 0;
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.class-list-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.student-search {
+  width: 400px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+}
+
+.student-search:focus {
+  border-color: #244b78;
+  box-shadow: 0 0 0 2px rgba(36, 75, 120, 0.12);
+}
+
+.class-list-actions button {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.add-student-button {
+  background-color: #ffffff;
+  border: 1px solid #0080e9;
+  color: #0080e9;
+}
+
+.import-button {
+  background-color: #9199a5;
+  border: 1px solid #9199a5;
+  color: #ffffff;
+}
+
+.export-button {
+  background-color: #0080e9;
+  border: 1px solid #0080e9;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .class-list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .class-list-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+.student-table-wrapper {
+  width: 100%;
+  margin-top: 28px;
+  overflow-x: auto;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.student-table th,
+.student-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.student-table th {
+  background-color: #f8fafc;
+  color: #374151;
+  font-weight: 600;
+}
+
+.student-table td {
+  color: #4b5563;
+}
+
+.empty-table-message {
+  height: 100px;
+  text-align: center;
+  color: #9ca3af !important;
+}
