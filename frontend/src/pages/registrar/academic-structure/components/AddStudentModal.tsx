@@ -39,6 +39,12 @@ function AddStudentModal({
     status: 'ACTIVE',
   })
 
+  const [fieldErrors, setFieldErrors] = useState<{
+    first_name?: string
+    last_name?: string
+    email?: string
+  }>({})
+
   useEffect(() => {
     if (isOpen) {
       setNewStudent({
@@ -53,12 +59,36 @@ function AddStudentModal({
 
   if (!isOpen) return null
 
-  const handleSubmit = () => {
-    if (
-      !newStudent.first_name.trim() ||
-      !newStudent.last_name.trim() ||
-      !newStudent.email.trim()
+  const validateForm = () => {
+    const errors: {
+      first_name?: string
+      last_name?: string
+      email?: string
+    } = {}
+
+    if (!newStudent.first_name.trim()) {
+      errors.first_name = 'First name is required.'
+    }
+
+    if (!newStudent.last_name.trim()) {
+      errors.last_name = 'Last name is required.'
+    }
+
+    if (!newStudent.email.trim()) {
+      errors.email = 'Email address is required.'
+    } else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newStudent.email)
     ) {
+      errors.email = 'Please enter a valid email address.'
+    }
+
+    setFieldErrors(errors)
+
+    return Object.keys(errors).length === 0
+  }
+
+  const handleSubmit = () => {
+    if (!validateForm()) {
       return
     }
 
@@ -87,6 +117,7 @@ function AddStudentModal({
                 <label>First Name *</label>
                 <input
                 type="text"
+                className={fieldErrors.first_name ? 'input-error' : ''}
                 value={newStudent.first_name}
                 onChange={(e) =>
                     setNewStudent({
@@ -95,6 +126,9 @@ function AddStudentModal({
                     })
                 }
                 />
+                {fieldErrors.first_name && (
+                  <p className="field-error">{fieldErrors.first_name}</p>
+                )}
             </div>
 
             <div className="form-group">
@@ -115,6 +149,7 @@ function AddStudentModal({
                 <label>Last Name *</label>
                 <input
                 type="text"
+                className={fieldErrors.last_name ? 'input-error' : ''}
                 value={newStudent.last_name}
                 onChange={(e) =>
                     setNewStudent({
@@ -123,12 +158,17 @@ function AddStudentModal({
                     })
                 }
                 />
+                {fieldErrors.last_name && (
+                  <p className="field-error">{fieldErrors.last_name}</p>
+                )}
             </div>
 
             <div className="form-group">
                 <label>Email Address *</label>
                 <input
                 type="email"
+                placeholder="jcdelacruz@student.apc.edu.ph"
+                className={fieldErrors.email ? 'input-error' : ''}
                 value={newStudent.email}
                 onChange={(e) =>
                     setNewStudent({
@@ -137,6 +177,9 @@ function AddStudentModal({
                     })
                 }
                 />
+                {fieldErrors.email && (
+                  <p className="field-error">{fieldErrors.email}</p>
+                )}
             </div>
 
             <div className="form-group">
