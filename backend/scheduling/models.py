@@ -148,6 +148,13 @@ class Block(models.Model):
     def __str__(self):
         return f"{self.block_name} ({self.program.name})"
 
+class StudentIDSequence(models.Model):
+    admission_year = models.PositiveIntegerField(unique=True)
+    last_number = models.PositiveIntegerField(default=0)
+
+    def __str__(self):
+        return f"{self.admission_year}: {self.last_number}"
+
 class Student(models.Model):
     block = models.ForeignKey(
         Block,

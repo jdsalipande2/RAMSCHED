@@ -6,6 +6,9 @@ import { apiFetch } from '../../services/api'
 import AcademicFilters from './academic-structure/components/AcademicFilters'
 import StudentTable from './academic-structure/components/StudentTable'
 import AddStudentModal from './academic-structure/components/AddStudentModal'
+import ImportStudentsModal, {
+  type ImportedStudent,
+} from './academic-structure/components/ImportStudentsModal'
 
 interface AcademicYearTerm {
   id: number
@@ -64,6 +67,13 @@ function AcademicStructure() {
   const [isLoadingStudents, setIsLoadingStudents] = useState(false)
   const [studentsError, setStudentsError] = useState('')
   const [isAddStudentModalOpen, setIsAddStudentModalOpen] = useState(false)
+  const [isImportModalOpen, setIsImportModalOpen] = useState(false)
+  const [isImporting, setIsImporting] = useState(false)
+  const [importError, setImportError] = useState('')
+  const handleImportFile = (file: File) => {
+    console.log('Selected file:', file.name)
+  }
+  const [importedStudents, setImportedStudents] = useState<ImportedStudent[]>([])
   const [isSavingStudent, setIsSavingStudent] = useState(false)
   const [studentFormError, setStudentFormError] = useState('')
 
@@ -254,6 +264,77 @@ function AcademicStructure() {
       setIsLoadingStudents(false)
     }
   }
+
+  const handleImportStudents = async () => {
+    if (!selectedBlock) {
+      setImportError('Please select a block before importing students.')
+      return
+    }
+
+    if (
+      importedStudents.length === 0 ||
+      importedStudents.some((student) => !student.is_valid)
+    ) {
+      setImportError('Please upload a file with valid student records.')
+      return
+    }
+
+    setIsImporting(true)
+    setImportError('')
+
+    try {
+      const response = await apiFetch(
+        '/api/scheduling/students/bulk-import/',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            block_id: selectedBlock.id,
+            students: importedStudents.map((student) => ({
+              first_name: student.first_name,
+              middle_name: student.middle_name,
+              last_name: student.last_name,
+              email: student.email,
+              status: student.status,
+            })),
+          }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        const errorDetails = data.errors
+          ?.map((error: { row: number; message: string }) =>
+            `Row ${error.row}: ${error.message}`
+          )
+          .join('\n')
+
+        throw new Error(
+          errorDetails || data.message || 'Unable to import students.'
+        )
+      }
+
+      await handleView()
+      setIsImportModalOpen(false)
+      setImportedStudents([])
+      setImportError('')
+
+      alert(`${data.imported_count} students successfully imported!`)
+    } catch (error) {
+      console.error('Error importing students:', error)
+
+      setImportError(
+        error instanceof Error
+          ? error.message
+          : 'Something went wrong while importing students.'
+      )
+    } finally {
+      setIsImporting(false)
+    }
+  }
   
   const handleAddStudent = async (studentData: {
     first_name: string
@@ -344,6 +425,7 @@ function AcademicStructure() {
           isLoading={isLoadingStudents}
           error={studentsError}
           onAddStudent={() => setIsAddStudentModalOpen(true)}
+          onImport={() => setIsImportModalOpen(true)}
         />
       )}
       <AddStudentModal
@@ -353,6 +435,22 @@ function AcademicStructure() {
         error={studentFormError}
         onClose={() => setIsAddStudentModalOpen(false)}
         onSubmit={handleAddStudent}
+      />
+      <ImportStudentsModal
+        isOpen={isImportModalOpen}
+        isImporting={isImporting}
+        error={importError}
+        students={importedStudents}
+        onImport={handleImportStudents}
+        onClose={() => {
+          setIsImportModalOpen(false)
+          setImportError('')
+          setImportedStudents([])
+        }}
+        onFileSelect={handleImportFile}
+        onValidationComplete={(students) => {
+          setImportedStudents(students)
+        }}
       />
     </div>
   )

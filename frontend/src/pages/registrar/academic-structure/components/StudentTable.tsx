@@ -14,6 +14,7 @@ interface StudentTableProps {
   isLoading: boolean
   error: string
   onAddStudent: () => void
+  onImport: () => void
 }
 
 function StudentTable({
@@ -22,6 +23,7 @@ function StudentTable({
   isLoading,
   error,
   onAddStudent,
+  onImport,
 }: StudentTableProps) {
   return (
     <div className="class-list-container">
@@ -50,7 +52,11 @@ function StudentTable({
             + Add Student
             </button>
 
-            <button type="button" className="import-button">
+            <button
+            type="button"
+            className="import-button"
+            onClick={onImport}
+            >
             Import
             </button>
 
