@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 interface Student {
   id: number
   student_id: string
@@ -27,7 +29,30 @@ function StudentTable({
   onImport,
   onExport,
 }: StudentTableProps) {
-  return (
+  
+    const [searchTerm, setSearchTerm] = useState('')
+
+    const filteredStudents = students.filter((student) => {
+        const searchValue = searchTerm.toLowerCase().trim()
+
+        const studentName = [
+            student.first_name,
+            student.middle_name,
+            student.last_name,
+        ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase()
+
+        return (
+            student.student_id.toLowerCase().includes(searchValue) ||
+            studentName.includes(searchValue) ||
+            student.email.toLowerCase().includes(searchValue) ||
+            student.status.toLowerCase().includes(searchValue)
+        )
+    })
+
+    return (
     <div className="class-list-container">
         <div className="class-list-header">
         <div className="class-list-title">
@@ -41,9 +66,11 @@ function StudentTable({
 
         <div className="class-list-actions">
             <input
-            type="text"
-            placeholder="Search students..."
-            className="student-search"
+                type="text"
+                placeholder="Search student names..."
+                className="student-search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
             />
 
             <button
@@ -66,7 +93,7 @@ function StudentTable({
             type="button"
             className="export-button"
             onClick={onExport}
-            disabled={isLoading || students.length === 0}
+            disabled={isLoading || filteredStudents.length === 0}
             >
             Export
             </button>
@@ -95,12 +122,16 @@ function StudentTable({
                 <tr>
                 <td colSpan={6}>{error}</td>
                 </tr>
-            ) : students.length === 0 ? (
+            ) : filteredStudents.length === 0 ? (
                 <tr>
-                <td colSpan={6}>No students found in this block.</td>
+                    <td colSpan={6}>
+                    {searchTerm
+                        ? 'No students match your search.'
+                        : 'No students found in this block.'}
+                    </td>
                 </tr>
-            ) : (
-                students.map((student) => (
+                ) : (
+                filteredStudents.map((student) => (
                 <tr key={student.id}>
                     <td>{blockName}</td>
                     <td>
