@@ -9,6 +9,7 @@ import AddStudentModal from './academic-structure/components/AddStudentModal'
 import ImportStudentsModal, {
   type ImportedStudent,
 } from './academic-structure/components/ImportStudentsModal'
+import ExportStudentsModal from './academic-structure/components/ExportStudentsModal'
 
 interface AcademicYearTerm {
   id: number
@@ -63,6 +64,17 @@ function AcademicStructure() {
   const selectedBlock = blocks.find(
     (blockItem) => String(blockItem.id) === block
   )
+  const selectedAcademicYearTerm = academicYearTerms.find(
+    (item) => String(item.id) === academicYearTerm
+  )
+
+  const selectedSchool = schools.find(
+    (item) => String(item.id) === school
+  )
+
+  const selectedProgram = programs.find(
+    (item) => String(item.id) === program
+  )
   const [students, setStudents] = useState<Student[]>([])
   const [isLoadingStudents, setIsLoadingStudents] = useState(false)
   const [studentsError, setStudentsError] = useState('')
@@ -74,6 +86,7 @@ function AcademicStructure() {
     console.log('Selected file:', file.name)
   }
   const [importedStudents, setImportedStudents] = useState<ImportedStudent[]>([])
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false)
   const [isSavingStudent, setIsSavingStudent] = useState(false)
   const [studentFormError, setStudentFormError] = useState('')
 
@@ -426,6 +439,7 @@ function AcademicStructure() {
           error={studentsError}
           onAddStudent={() => setIsAddStudentModalOpen(true)}
           onImport={() => setIsImportModalOpen(true)}
+          onExport={() => setIsExportModalOpen(true)}
         />
       )}
       <AddStudentModal
@@ -451,6 +465,16 @@ function AcademicStructure() {
         onValidationComplete={(students) => {
           setImportedStudents(students)
         }}
+      />
+      <ExportStudentsModal
+        isOpen={isExportModalOpen}
+        blockName={selectedBlock?.block_name ?? ''}
+        programName={selectedProgram?.name ?? ''}
+        schoolName={selectedSchool?.name ?? ''}
+        schoolAbbreviation={selectedSchool?.abbreviation ?? ''}
+        academicYearTermLabel={selectedAcademicYearTerm?.label ?? ''}
+        students={students}
+        onClose={() => setIsExportModalOpen(false)}
       />
     </div>
   )

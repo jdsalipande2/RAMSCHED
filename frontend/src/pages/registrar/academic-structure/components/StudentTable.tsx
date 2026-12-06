@@ -15,6 +15,7 @@ interface StudentTableProps {
   error: string
   onAddStudent: () => void
   onImport: () => void
+  onExport: () => void
 }
 
 function StudentTable({
@@ -24,6 +25,7 @@ function StudentTable({
   error,
   onAddStudent,
   onImport,
+  onExport,
 }: StudentTableProps) {
   return (
     <div className="class-list-container">
@@ -60,7 +62,12 @@ function StudentTable({
             Import
             </button>
 
-            <button type="button" className="export-button">
+            <button
+            type="button"
+            className="export-button"
+            onClick={onExport}
+            disabled={isLoading || students.length === 0}
+            >
             Export
             </button>
         </div>
