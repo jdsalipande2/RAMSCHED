@@ -11,6 +11,7 @@ from scheduling.views import (
 from .views import (
     student_list,
     bulk_import_students,
+    update_student,
 )
 
 urlpatterns = [
@@ -42,6 +43,12 @@ urlpatterns = [
         'students/', 
         views.student_list, 
         name='student-list'
+    ),
+
+    path(
+        'students/<int:student_id>/',
+        update_student,
+        name='update-student'
     ),
 
     path(

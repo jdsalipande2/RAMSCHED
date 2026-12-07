@@ -306,6 +306,113 @@ def student_list(request):
 
     return Response(data)
 
+
+@api_view(['PUT'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def update_student(request, student_id):
+
+    # Only the Registrar can update student records.
+    if request.user.profile.role != 'REGISTRAR':
+        return Response(
+            {'message': 'You are not authorized to update student records.'},
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    try:
+        student = Student.objects.select_related('block').get(
+            pk=student_id
+        )
+
+        required_fields = [
+            'first_name',
+            'last_name',
+            'email',
+            'status',
+        ]
+
+        missing_fields = [
+            field for field in required_fields
+            if not request.data.get(field)
+        ]
+
+        if missing_fields:
+            return Response(
+                {
+                    'message': 'Please provide all required fields.',
+                    'missing_fields': missing_fields,
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        first_name = request.data['first_name'].strip()
+        middle_name = request.data.get('middle_name', '').strip()
+        last_name = request.data['last_name'].strip()
+        email = request.data['email'].strip()
+        student_status = request.data['status'].upper()
+
+        if not first_name or not last_name:
+            return Response(
+                {'message': 'First name and last name cannot be blank.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if not re.match(r'^[^\s@]+@[^\s@]+\.[^\s@]+$', email):
+            return Response(
+                {'message': 'Please provide a valid email address.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if student_status not in ['ACTIVE', 'INACTIVE']:
+            return Response(
+                {'message': 'Invalid student status.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Check whether another student already uses this email.
+        email_exists = Student.objects.filter(
+            email__iexact=email
+        ).exclude(
+            pk=student.pk
+        ).exists()
+
+        if email_exists:
+            return Response(
+                {'message': 'A student with this email already exists.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        student.first_name = first_name
+        student.middle_name = middle_name
+        student.last_name = last_name
+        student.email = email
+        student.status = student_status
+
+        student.save()
+
+        return Response(
+            {
+                'message': 'Student record successfully updated.',
+                'student': {
+                    'id': student.id,
+                    'student_id': student.student_id,
+                    'first_name': student.first_name,
+                    'middle_name': student.middle_name,
+                    'last_name': student.last_name,
+                    'email': student.email,
+                    'status': student.status,
+                    'block_name': student.block.block_name,
+                },
+            },
+            status=status.HTTP_200_OK
+        )
+
+    except Student.DoesNotExist:
+        return Response(
+            {'message': 'Student record not found.'},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
 @api_view(['POST'])
 @authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])

@@ -10,6 +10,7 @@ import ImportStudentsModal, {
   type ImportedStudent,
 } from './academic-structure/components/ImportStudentsModal'
 import ExportStudentsModal from './academic-structure/components/ExportStudentsModal'
+import EditStudentModal from './academic-structure/components/EditStudentModal'
 
 interface AcademicYearTerm {
   id: number
@@ -87,6 +88,8 @@ function AcademicStructure() {
   }
   const [importedStudents, setImportedStudents] = useState<ImportedStudent[]>([])
   const [isExportModalOpen, setIsExportModalOpen] = useState(false)
+  const [selectedStudent, setSelectedStudent] = useState<Student | null>(null)
+  const [isEditStudentModalOpen, setIsEditStudentModalOpen] = useState(false)
   const [isSavingStudent, setIsSavingStudent] = useState(false)
   const [studentFormError, setStudentFormError] = useState('')
 
@@ -400,6 +403,64 @@ function AcademicStructure() {
     }
   }
 
+  const handleEditStudent = async (studentData: {
+    first_name: string
+    middle_name: string
+    last_name: string
+    email: string
+    status: 'ACTIVE' | 'INACTIVE'
+  }) => {
+    if (!selectedStudent) {
+      setStudentFormError('No student selected for editing.')
+      return
+    }
+
+    if (
+      !studentData.first_name.trim() ||
+      !studentData.last_name.trim() ||
+      !studentData.email.trim()
+    ) {
+      setStudentFormError('Please complete all required fields.')
+      return
+    }
+
+    setIsSavingStudent(true)
+    setStudentFormError('')
+
+    try {
+      const response = await apiFetch(
+        `/api/scheduling/students/${selectedStudent.id}/`,
+        {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(studentData),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Unable to update student.')
+      }
+
+      setIsEditStudentModalOpen(false)
+      setSelectedStudent(null)
+
+      await handleView()
+    } catch (error) {
+      console.error('Error updating student:', error)
+
+      setStudentFormError(
+        error instanceof Error
+          ? error.message
+          : 'Something went wrong while updating the student.'
+      )
+    } finally {
+      setIsSavingStudent(false)
+    }
+  }
 
   return (
     <div className="academic-structure-page">
@@ -440,6 +501,11 @@ function AcademicStructure() {
           onAddStudent={() => setIsAddStudentModalOpen(true)}
           onImport={() => setIsImportModalOpen(true)}
           onExport={() => setIsExportModalOpen(true)}
+          onEditStudent={(student) => {
+            setSelectedStudent(student)
+            setStudentFormError('')
+            setIsEditStudentModalOpen(true)
+          }}
         />
       )}
       <AddStudentModal
@@ -475,6 +541,19 @@ function AcademicStructure() {
         academicYearTermLabel={selectedAcademicYearTerm?.label ?? ''}
         students={students}
         onClose={() => setIsExportModalOpen(false)}
+      />
+      <EditStudentModal
+        isOpen={isEditStudentModalOpen}
+        student={selectedStudent}
+        selectedBlock={selectedBlock}
+        isSaving={isSavingStudent}
+        error={studentFormError}
+        onClose={() => {
+          setIsEditStudentModalOpen(false)
+          setSelectedStudent(null)
+          setStudentFormError('')
+        }}
+        onSubmit={handleEditStudent}
       />
     </div>
   )

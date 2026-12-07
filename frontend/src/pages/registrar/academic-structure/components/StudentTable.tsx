@@ -18,6 +18,7 @@ interface StudentTableProps {
   onAddStudent: () => void
   onImport: () => void
   onExport: () => void
+  onEditStudent: (student: Student) => void
 }
 
 function StudentTable({
@@ -28,6 +29,7 @@ function StudentTable({
   onAddStudent,
   onImport,
   onExport,
+  onEditStudent,
 }: StudentTableProps) {
   
     const [searchTerm, setSearchTerm] = useState('')
@@ -147,8 +149,12 @@ function StudentTable({
                     <td>{student.email}</td>
                     <td>{student.status}</td>
                     <td>
-                    <button type="button" className="edit-student-button">
-                        Edit
+                    <button
+                    type="button"
+                    className="edit-student-button"
+                    onClick={() => onEditStudent(student)}
+                    >
+                    Edit
                     </button>
                     </td>
                 </tr>
