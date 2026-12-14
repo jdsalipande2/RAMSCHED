@@ -85,6 +85,19 @@ function ImportStudentsModal({
 
     if (!file) return
 
+    const allowedExtensions = ['.csv', '.xlsx']
+    const fileExtension = file.name
+      .substring(file.name.lastIndexOf('.'))
+      .toLowerCase()
+
+    if (!allowedExtensions.includes(fileExtension)) {
+      setFileError('Unsupported file format. Please upload a CSV or Excel file.')
+      setHasValidated(false)
+      return
+    }
+
+    setFileError('')
+
     const reader = new FileReader()
 
     
@@ -94,9 +107,34 @@ reader.onload = async (event) => {
 
     if (!fileData) return
 
-    const workbook = XLSX.read(fileData, { type: 'array' })
+  
+if (fileExtension === '.xlsx') {
+  // Validate that the uploaded XLSX file has a ZIP signature.
+  const bytes = new Uint8Array(fileData as ArrayBuffer)
 
-    const firstSheet = workbook.Sheets[workbook.SheetNames[0]]
+  const isValidXlsxSignature =
+    bytes.length >= 4 &&
+    bytes[0] === 0x50 &&
+    bytes[1] === 0x4B &&
+    [0x03, 0x05, 0x07].includes(bytes[2]) &&
+    [0x04, 0x06, 0x08].includes(bytes[3])
+
+  if (!isValidXlsxSignature) {
+    throw new Error('Invalid or corrupted Excel file.')
+  }
+}
+
+const workbook = XLSX.read(fileData, { type: 'array' })
+
+if (!workbook.SheetNames || workbook.SheetNames.length === 0) {
+  throw new Error('Invalid or corrupted Excel file.')
+}
+
+const firstSheet = workbook.Sheets[workbook.SheetNames[0]]
+
+if (!firstSheet) {
+  throw new Error('Unable to read the first worksheet.')
+}
 
     const rawRows = XLSX.utils.sheet_to_json<Record<string, string>>(
       firstSheet,
@@ -221,9 +259,13 @@ reader.onload = async (event) => {
 
     onFileSelect(file)
 
+  
   } catch (error) {
     console.error('Unable to read or validate the uploaded file:', error)
+    setFileError('Unable to read the uploaded file. Please check the file and try again.')
+    setHasValidated(false)
   }
+
 }
     reader.readAsArrayBuffer(file)
   }
